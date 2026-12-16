@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">LF</span><div><h1>Campus Lost & Found</h1><p>Helping campus belongings find their way home</p></div></div>
+    <span class="campus-label">CAMPUS PORTAL</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">STUDENT COMMUNITY PORTAL</p><h2>Lost something? Found something?</h2><p>Report items and help reunite belongings with their owners.</p></div>
+      <div class="welcome-icon">⌕</div>
+    </section>
+
+    <section class="stats" aria-label="Item summary">
+      <article class="stat-card"><span class="stat-icon lost-icon">!</span><div><p>Lost items</p><strong id="lostCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon found-icon">✓</span><div><p>Found items</p><strong id="foundCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon claimed-icon">★</span><div><p>Claimed items</p><strong id="claimedCount">0</strong></div></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel form-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ITEM DETAILS</p><h2 id="formTitle">Report an item</h2></div><span class="form-symbol">＋</span></div>
+        <form id="itemForm">
+          <input type="hidden" id="editId">
+          <label for="itemType">Report type</label>
+          <select id="itemType" required><option value="Lost">Lost item</option><option value="Found">Found item</option></select>
+
+          <label for="itemName">Item name</label>
+          <input id="itemName" type="text" maxlength="60" placeholder="e.g. Black backpack" required>
+
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="">Select category</option><option>Electronics</option><option>Books & Stationery</option><option>Bags</option><option>Accessories</option><option>ID Cards</option><option>Other</option>
+          </select>
+
+          <label for="location">Last seen / found location</label>
+          <input id="location" type="text" maxlength="80" placeholder="e.g. College library" required>
+
+          <label for="itemDate">Date</label>
+          <input id="itemDate" type="date" required>
+
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" maxlength="250" placeholder="Add identifying details (optional)"></textarea>
+
+          <label for="contact">Contact information</label>
+          <input id="contact" type="text" maxlength="80" placeholder="Email or phone (optional)">
+
+          <div class="form-actions"><button class="primary-btn" type="submit" id="submitBtn">Add item</button><button class="secondary-btn hidden" type="button" id="cancelEdit">Cancel</button></div>
+          <p class="privacy-note">Demo project: records are saved in this browser only. Avoid entering sensitive personal information.</p>
+        </form>
+      </section>
+
+      <section class="panel items-panel">
+        <div class="panel-heading items-heading"><div><p class="eyebrow">CAMPUS RECORDS</p><h2>Recent items</h2></div><span class="record-count" id="recordCount">0 records</span></div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search item or location..." aria-label="Search items">
+          <select id="filterType" aria-label="Filter by report type"><option value="All">All reports</option><option value="Lost">Lost</option><option value="Found">Found</option></select>
+          <select id="filterStatus" aria-label="Filter by status"><option value="All">All statuses</option><option value="Active">Active</option><option value="Claimed">Claimed</option></select>
+        </div>
+        <div id="itemsList" class="items-list"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-icon">⌕</div><h3>No items found</h3><p>Add a lost or found item, or change your search filters.</p></div>
+      </section>
+    </section>
+    <footer>Campus Lost & Found Management System <span>•</span> DevOps Mini Project</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
