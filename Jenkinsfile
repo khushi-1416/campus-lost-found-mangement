@@ -7,6 +7,13 @@ pipeline {
                 checkout scm
             }
         }
+        stage('Check Docker') {
+    steps {
+        bat 'where docker'
+        bat 'docker --version'
+        bat 'docker ps'
+    }
+}
 
         stage('Build Docker Image') {
             steps {
